@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Chat App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chatbox {
+            background: white;
+            width: 350px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .messages {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 75%;
+            padding: 8px;
+        }
+
+        button {
+            width: 22%;
+            padding: 8px;
+        }
+
+        .user { color: blue; }
+        .bot { color: green; }
+    </style>
+</head>
+
+<body>
+
+<div class="chatbox">
+    <h3>Mini Chat App</h3>
+
+    <div class="messages" id="messages"></div>
+
+    <input id="question" placeholder="Ask something...">
+    <button onclick="reply()">Send</button>
+</div>
+
+<script>
+function reply() {
+    let q = document.getElementById("question").value;
+    let chat = document.getElementById("messages");
+
+    if (q === "") return;
+
+    chat.innerHTML += `<p class="user"><b>You:</b> ${q}</p>`;
+
+    let answer = "";
+
+    // Math detection
+    if (q.match(/[0-9+\-*/]/)) {
+        try {
+            answer = "Answer: " + eval(q);
+        } catch {
+            answer = "Sorry, I can't calculate that.";
+        }
+    }
+    // General questions
+    else if (q.toLowerCase().includes("your name")) {
+        answer = "I am a Mini Chat Application.";
+    }
+    else if (q.toLowerCase().includes("html")) {
+        answer = "HTML is used to create web pages.";
+    }
+    else if (q.toLowerCase().includes("css")) {
+        answer = "CSS is used for styling web pages.";
+    }
+    else if (q.toLowerCase().includes("javascript")) {
+        answer = "JavaScript makes web pages interactive.";
+    }
+    else {
+        answer = "Sorry, I don't know the answer yet.";
+    }
+
+    chat.innerHTML += `<p class="bot"><b>Bot:</b> ${answer}</p>`;
+    document.getElementById("question").value = "";
+}
+</script>
+
+</body>
+</html>
